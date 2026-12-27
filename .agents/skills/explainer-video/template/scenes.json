@@ -1,0 +1,4 @@
+[
+  {"id": "cache", "text": "First stop, the resolver. It checks its records. Nothing on file.", "sounds": [["pop", "nothing"]]},
+  {"id": "root", "text": "So it asks a root server, which points the way to dot com.", "sounds": [["ping", "dot"]]}
+]

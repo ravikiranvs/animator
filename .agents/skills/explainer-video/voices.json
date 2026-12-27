@@ -1,0 +1,12 @@
+{
+  "female": {
+    "engine": "qwen3-tts",
+    "ref": "voices/female.wav",
+    "ref_text": "An API gateway sits in front of your services. It handles authentication, routing, and rate limits."
+  },
+  "male": {
+    "engine": "qwen3-tts",
+    "ref": "voices/male.wav",
+    "ref_text": "An API gateway sits in front of your services. It handles authentication, routing, and rate limits."
+  }
+}

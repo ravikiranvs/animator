@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<!-- DO NOT EDIT. build.py writes index.html from this file, cast.js and scenes.js. -->
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #17124a; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  svg { display: block; font-family: Montserrat, sans-serif; font-weight: 900; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1920" data-height="1080">
+  <div id="stage" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+    <svg id="art" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+  </div>
+__AUDIO__
+</div>
+<script>
+const DATA = __DATA__;
+__CAST__
+__SCENES__
+
+const names = Object.keys(DATA.scenes);
+const tl = gsap.timeline({ paused: true });
+const W = 1920;
+document.getElementById("art").innerHTML = `${DEFS}<g id="sky">${stars(60 * (names.length + 1), W * (1 + names.length * 0.4))}</g>
+<g id="world">${names.map((n, i) => {
+  if (!SCENES[n]) throw new Error(`scenes.js has no scene "${n}" (the ids must match scenes.json)`);
+  return `<g transform="translate(${W * i} 0)">${ground()}${SCENES[n].draw(P)}${P.title(SCENES[n].title, SCENES[n].kicker)}</g>`;
+}).join("")}${P.hero()}</g>`;
+
+gsap.set(".hidden", { opacity: 0 });
+let heroX = null;
+names.forEach((name, i) => {
+  const scene = SCENES[name], info = DATA.scenes[name], start = info.start;
+  const s = actions(tl, name, info);
+  if (i) {
+    tl.to("#world", { x: -W * i, duration: 0.8, ease: "power3.inOut" }, start - 0.4);
+    tl.to("#sky", { x: -W * i * 0.4, duration: 0.8, ease: "power3.inOut" }, start - 0.4);
+  }
+  if (scene.hero != null) {
+    const x = W * i + scene.hero;
+    if (heroX === null) { tl.set("#hero", { x, y: 955 }, 0); s.popHero(start + 0.2); }
+    else walk(tl, heroX, x, start - 0.4, 1.0);
+    heroX = x;
+  }
+  if (scene.play) scene.play(s);
+});
+if (names.every((n) => SCENES[n].hero == null)) gsap.set("#hero", { opacity: 0 });
+ambient(tl, DATA.total);
+tl.set({}, {}, DATA.total);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

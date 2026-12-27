@@ -1,0 +1,20 @@
+# Each top-level folder is a video project or local data (input/, output/, .venv/, .tools/).
+# Only the shared workspace setup goes into git.
+/*/
+!/.agents/
+!/.claude/
+
+# Inside the shared folders
+__pycache__/
+*.pyc
+.claude/settings.local.json
+
+# Pixabay sound effects: usable inside videos, not to be passed on as files (see README)
+.agents/skills/**/sfx/*.mp3
+
+# Secrets and OS leftovers
+.env
+*.env
+*:Zone.Identifier
+Thumbs.db
+.DS_Store
